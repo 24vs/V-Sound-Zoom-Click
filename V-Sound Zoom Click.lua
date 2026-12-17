@@ -349,7 +349,10 @@ local uppermost_tr, Y_init
 		local master_allowed = not is_master or AFFECT_MASTER_TRACK
 		local unlocked_allowed = not RESPECT_TRACK_LOCKED_HEIGHT
 			or r.GetMediaTrackInfo_Value(tr, 'B_HEIGHTLOCK') == 0
-		if master_allowed and unlocked_allowed and All_Parent_Folders_Uncollapsed(tr) then
+		-- A track's own height must not depend on whether its parent
+		-- folders are expanded or collapsed. Hidden child tracks keep
+		-- their assigned height and use it when their folders are opened.
+		if master_allowed and unlocked_allowed then
 			local target_height = expanded[tr] and MAX_HEIGHT or (MIN_HEIGHT or 1)
 			if r.GetMediaTrackInfo_Value(tr, 'I_HEIGHTOVERRIDE') ~= target_height then
 				r.SetMediaTrackInfo_Value(tr, 'I_HEIGHTOVERRIDE', target_height)
